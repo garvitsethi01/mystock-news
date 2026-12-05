@@ -1,167 +1,124 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="A personal Indian stock watchlist news reader.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>MyStock News</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><title>MyStock News</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--panel2:#1a2940;--line:#29384e;--text:#edf3fb;--muted:#9eacc0;--accent:#66d6a4;--blue:#83b8ff;--danger:#ff8c8c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#101827ee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 16px}
-.head{max-width:850px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{font-weight:800;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--accent)}.sub{font-size:12px;color:var(--muted);margin-top:2px}
-main{max-width:850px;margin:auto;padding:16px 14px 100px}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-button,input,select{font:inherit}button{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 13px;border-radius:12px;cursor:pointer}
-button.primary{background:var(--accent);color:#082016;border-color:var(--accent);font-weight:750}
-button.ghost{background:transparent}button:disabled{opacity:.45;cursor:default}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.stat,.section,.news{background:var(--panel);border:1px solid var(--line);border-radius:16px}
-.stat{padding:13px}.stat b{display:block;font-size:22px}.stat small{color:var(--muted)}
-.section{padding:14px;margin-bottom:14px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-h2{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}
-.addrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px}
-input,select{min-width:0;width:100%;background:#0b1423;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text)}
-input::placeholder{color:#77869c}
-.watchlist{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:#19283d;border-radius:999px;padding:7px 10px;font-size:13px}
-.chip button{border:0;padding:0 2px;background:none;color:var(--muted);font-size:17px}
-.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 10px;scrollbar-width:thin}
-.filter{white-space:nowrap;padding:8px 11px;border-radius:999px;font-size:13px}.filter.active{background:var(--accent);color:#082016;border-color:var(--accent);font-weight:700}
-.newslist{display:grid;gap:10px}.news{padding:13px}.news h3{font-size:15px;line-height:1.4;margin:0 0 8px}.news a{color:var(--text);text-decoration:none}.news a:hover{color:var(--blue)}
-.meta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:11px;color:var(--accent);border:1px solid #285642;padding:2px 7px;border-radius:99px}
-.empty{padding:25px 14px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-.status{font-size:12px;color:var(--muted);margin:8px 0 0;min-height:18px}
-footer{max-width:850px;margin:0 auto;padding:0 16px 24px;color:var(--muted);font-size:11px;line-height:1.5}
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:end;justify-content:center;z-index:10;padding:12px}.modal.open{display:flex}.dialog{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;width:min(100%,520px)}
-.dialog p{color:var(--muted);font-size:13px;line-height:1.5}.dialog .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
-@media(min-width:600px){.stats{grid-template-columns:repeat(3,1fr)}.modal{align-items:center}.addrow{grid-template-columns:1fr 1fr auto}}
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--muted:#9fb0c8;--line:#29384f;--accent:#72a7ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf3ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:850px;margin:auto;padding:20px 15px 60px}h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 12px}
+.sub{color:var(--muted);margin:5px 0 20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
+.row{display:flex;gap:9px;flex-wrap:wrap}input,select,button{font:inherit;border-radius:10px;border:1px solid var(--line);padding:11px;background:#0d1728;color:#edf3ff}
+input,select{min-width:0;flex:1}button{background:#244a7d;border:0;font-weight:650;cursor:pointer}button.secondary{background:#263448}button.danger{background:#6d3038}
+small,.muted{color:var(--muted)}.stock{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);gap:8px}.stock:last-child{border:0}
+.stock b{display:block}.stock small{display:block}.filters{display:flex;gap:7px;overflow:auto;margin:10px 0}.filters button{white-space:nowrap;padding:8px 11px}.filters button.active{background:#3975c5}
+.article{padding:13px 0;border-bottom:1px solid var(--line)}.article:last-child{border:0}.article a{color:#d8e7ff;text-decoration:none;font-weight:650}.article p{margin:5px 0;color:var(--muted);font-size:13px}
+.status{padding:10px;border-radius:10px;background:#0d1728;color:var(--muted);white-space:pre-wrap}.hidden{display:none}.suggestions{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:6px}.suggestion{padding:10px;cursor:pointer;border-bottom:1px solid var(--line)}.suggestion:hover{background:#223653}.suggestion:last-child{border:0}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
 </style>
 </head>
-<body>
-<header><div class="head"><div><div class="brand">MyStock <span>News</span></div><div class="sub">Your stocks. Your news. Nothing else.</div></div><button class="ghost" id="installBtn" hidden>Install app</button></div></header>
-<main>
- <div class="toolbar">
-  <button class="primary" id="refreshBtn">↻ Refresh news</button>
-  <button id="addFocusBtn">＋ Add stock</button>
-  <button class="ghost" id="exportBtn">Export list</button>
- </div>
- <div class="stats">
-  <div class="stat"><b id="stockCount">0</b><small>Tracked shares</small></div>
-  <div class="stat"><b id="newsCount">0</b><small>News found</small></div>
-  <div class="stat"><b id="updatedAt">—</b><small>Last refreshed</small></div>
- </div>
- <section class="section" id="addSection">
-  <div class="sectionhead"><h2>Your watchlist</h2><span class="small muted">Stored on this device</span></div>
-  <form class="addrow" id="addForm">
-   <input id="stockName" placeholder="Company name (e.g. Infosys)" required maxlength="70" aria-label="Company name">
-   <input id="stockSymbol" placeholder="NSE symbol (e.g. INFY)" maxlength="20" aria-label="Stock symbol">
-   <button class="primary" type="submit">Add</button>
-  </form>
-  <div class="small muted" style="margin-top:7px">Enter the company name; symbol is optional. Add the company once, then its news is searched automatically.</div>
-  <div class="watchlist" id="watchlist"><div class="small muted">No shares yet. Add your first company above.</div></div>
-  <div class="status" id="status" role="status"></div>
- </section>
- <section>
-  <div class="sectionhead"><h2>Latest watchlist news</h2><span class="small muted" id="feedHint">Only tracked companies</span></div>
-  <div class="filters" id="filters"><button class="filter active" data-id="all">All stocks</button></div>
-  <div class="newslist" id="newsList"><div class="empty">Add shares to your watchlist, then tap <b>Refresh news</b>.</div></div>
- </section>
+<body><main>
+<header><h1>MyStock News</h1><div class="sub">News for the shares you choose · NSE & BSE</div></header>
+<section class="panel">
+<h2>Add shares</h2>
+<div class="row"><select id="exchange" aria-label="Exchange"><option>NSE</option><option>BSE</option></select><input id="stockSearch" placeholder="Search company or symbol (e.g. Reliance)" autocomplete="off"></div>
+<div id="suggestions" class="suggestions hidden"></div>
+<div class="row" style="margin-top:9px"><button id="manualAdd" class="secondary">Add typed name/symbol</button></div>
+<p class="hint">Search the built-in company list. If a company is not listed, you can add its name or symbol manually.</p>
+</section>
+<section class="panel">
+<h2>Import Demat portfolio from Excel</h2>
+<div class="row"><input type="file" id="excelFile" accept=".xlsx,.xls"></div>
+<p class="hint">Files are processed in this browser and are not uploaded. Review detected shares before importing. Supported formats: .xlsx and .xls.</p>
+<div id="importPreview"></div>
+</section>
+<section class="panel">
+<div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Your watchlist</h2><button id="refresh" class="secondary">Refresh news</button></div>
+<div id="watchlist" class="muted" style="margin-top:10px">No shares added yet.</div>
+</section>
+<section class="panel">
+<h2>Latest matching news</h2><div id="filters" class="filters"></div><div id="status" class="status">Add shares, then refresh news.</div><div id="news"></div>
+</section>
+<footer class="hint">Your watchlist is saved on this device. News availability depends on public RSS services and may occasionally be delayed or unavailable.</footer>
 </main>
-<footer>
- News discovery: Google News RSS. Headlines and snippets are provided by publishers; articles open on their original websites. Coverage, freshness and availability are controlled by those sources. This app is an independent personal project, not affiliated with Google, NSE or BSE. Your watchlist is stored locally in this browser.
-</footer>
-<div class="modal" id="helpModal"><div class="dialog"><h2>About MyStock News</h2><p>Your watchlist stays on this device. News is fetched from Google News RSS through a public CORS relay. If the relay is unavailable, try again later. This free MVP does not guarantee complete coverage or instant alerts.</p><p>For best results, use distinctive company names and official NSE symbols. You can export your watchlist as a backup.</p><div class="actions"><button class="primary" id="closeHelp">Got it</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-const KEY='mystock-watchlist-v1';
-const CACHE='mystock-news-cache-v1';
-let stocks=loadStocks(), articles=[], active='all', deferredInstall=null;
+const STOCKS = [
+["RELIANCE","Reliance Industries"],["TCS","Tata Consultancy Services"],["HDFCBANK","HDFC Bank"],["ICICIBANK","ICICI Bank"],["INFY","Infosys"],["ITC","ITC"],["SBIN","State Bank of India"],["BHARTIARTL","Bharti Airtel"],["HINDUNILVR","Hindustan Unilever"],["LT","Larsen & Toubro"],["AXISBANK","Axis Bank"],["KOTAKBANK","Kotak Mahindra Bank"],["BAJFINANCE","Bajaj Finance"],["MARUTI","Maruti Suzuki India"],["TATAMOTORS","Tata Motors"],["SUNPHARMA","Sun Pharmaceutical"],["TITAN","Titan Company"],["ASIANPAINT","Asian Paints"],["NTPC","NTPC"],["POWERGRID","Power Grid Corporation"],["TATASTEEL","Tata Steel"],["JSWSTEEL","JSW Steel"],["HCLTECH","HCL Technologies"],["WIPRO","Wipro"],["TECHM","Tech Mahindra"],["ONGC","Oil & Natural Gas Corporation"],["COALINDIA","Coal India"],["ULTRACEMCO","UltraTech Cement"],["GRASIM","Grasim Industries"],["ADANIENT","Adani Enterprises"],["ADANIPORTS","Adani Ports"],["BAJAJFINSV","Bajaj Finserv"],["BAJAJ-AUTO","Bajaj Auto"],["EICHERMOT","Eicher Motors"],["HEROMOTOCO","Hero MotoCorp"],["M&M","Mahindra & Mahindra"],["NESTLEIND","Nestle India"],["DRREDDY","Dr Reddys Laboratories"],["CIPLA","Cipla"],["DIVISLAB","Divis Laboratories"],["APOLLOHOSP","Apollo Hospitals"],["BPCL","Bharat Petroleum"],["IOC","Indian Oil Corporation"],["BEL","Bharat Electronics"],["HAL","Hindustan Aeronautics"],["IRCTC","IRCTC"],["DMART","Avenue Supermarts"],["PIDILITIND","Pidilite Industries"],["INDUSINDBK","IndusInd Bank"],["BANKBARODA","Bank of Baroda"],["PNB","Punjab National Bank"],["CANBK","Canara Bank"],["YESBANK","Yes Bank"],["ZOMATO","Eternal (formerly Zomato)"],["TRENT","Trent"],["DABUR","Dabur India"],["GAIL","GAIL India"],["VEDL","Vedanta"],["HINDALCO","Hindalco Industries"],["JIOFIN","Jio Financial Services"],["PAYTM","One 97 Communications"],["NYKAA","FSN E-Commerce Ventures"],["POLICYBZR","PB Fintech"]
+];
+let watch = JSON.parse(localStorage.getItem("msn_watch_v2")||"[]");
+let articles=[], active="All", pending=[];
 const $=id=>document.getElementById(id);
-function loadStocks(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
-function save(){localStorage.setItem(KEY,JSON.stringify(stocks));renderWatchlist();renderFilters()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function norm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'')}
-function renderWatchlist(){
- $('stockCount').textContent=stocks.length;
- $('watchlist').innerHTML=stocks.length?stocks.map(s=>`<span class="chip">${esc(s.symbol||s.name)} <button aria-label="Remove ${esc(s.name)}" data-remove="${esc(s.id)}">×</button></span>`).join(''):'<div class="small muted">No shares yet. Add your first company above.</div>';
+function save(){localStorage.setItem("msn_watch_v2",JSON.stringify(watch));renderWatch()}
+function norm(s){return String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"")}
+function renderWatch(){
+ $("watchlist").innerHTML=watch.length?watch.map((s,i)=>`<div class="stock"><div><b>${esc(s.name)}</b><small>${esc(s.symbol||"")} · ${esc(s.exchange||"NSE")}</small></div><button class="danger" data-remove="${i}">Remove</button></div>`).join(""):"No shares added yet.";
+ $("filters").innerHTML=["All",...watch.map(x=>x.symbol||x.name)].map(x=>`<button class="${active===x?"active":""}" data-filter="${esc(x)}">${esc(x)}</button>`).join("");
 }
-function renderFilters(){
- $('filters').innerHTML=`<button class="filter ${active==='all'?'active':''}" data-id="all">All stocks</button>`+stocks.map(s=>`<button class="filter ${active===s.id?'active':''}" data-id="${esc(s.id)}">${esc(s.symbol||s.name)}</button>`).join('');
-}
-function renderNews(){
- const shown=active==='all'?articles:articles.filter(a=>a.stockId===active);
- $('newsCount').textContent=shown.length;
- if(!shown.length){$('newsList').innerHTML=`<div class="empty">${stocks.length?'No matching articles loaded yet. Tap Refresh news.':'Add shares to your watchlist to get started.'}</div>`;return}
- $('newsList').innerHTML=shown.map(a=>`<article class="news"><h3><a href="${esc(a.link)}" target="_blank" rel="noopener noreferrer">${esc(a.title)}</a></h3><div class="meta"><span class="tag">${esc(a.stockLabel)}</span><span>${esc(a.source||'Google News')}</span><span>${esc(formatDate(a.date))}</span></div></article>`).join('');
-}
-function formatDate(d){if(!d)return 'Date unavailable';let x=new Date(d);return isNaN(x)?'Date unavailable':x.toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}
-function addStock(name,symbol){
- name=name.trim();symbol=symbol.trim().toUpperCase();
- if(!name)return;
- if(stocks.some(s=>norm(s.name)===norm(name)|| (symbol&&s.symbol===symbol))){setStatus('That company or symbol is already in your watchlist.');return}
- const id='s'+Date.now()+Math.random().toString(16).slice(2,6);
- stocks.push({id,name,symbol});save();active=id;renderFilters();renderNews();setStatus(`${name} added. Refresh to find its news.`);
-}
-$('addForm').addEventListener('submit',e=>{e.preventDefault();addStock($('stockName').value,$('stockSymbol').value);$('stockName').value='';$('stockSymbol').value='';});
-$('watchlist').addEventListener('click',e=>{let b=e.target.closest('[data-remove]');if(!b)return;stocks=stocks.filter(s=>s.id!==b.dataset.remove);if(active===b.dataset.remove)active='all';save();articles=articles.filter(a=>stocks.some(s=>s.id===a.stockId));renderNews();});
-$('filters').addEventListener('click',e=>{let b=e.target.closest('[data-id]');if(!b)return;active=b.dataset.id;renderFilters();renderNews();});
-function setStatus(s){$('status').textContent=s}
-function rssUrl(stock){
- const terms=[`"${stock.name}"`];
- if(stock.symbol)terms.push(`"${stock.symbol}"`);
- const query=`(${terms.join(' OR ')}) (NSE OR BSE OR shares OR stock OR India)`;
- return 'https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=en-IN&gl=IN&ceid=IN:en';
-}
-async function fetchFeed(stock){
- const target=rssUrl(stock);
- const relay='https://api.allorigins.win/raw?url='+encodeURIComponent(target);
- const res=await fetch(relay,{cache:'no-store'});
- if(!res.ok)throw new Error('News source unavailable');
- const xmlText=await res.text();
- const doc=new DOMParser().parseFromString(xmlText,'text/xml');
- if(doc.querySelector('parsererror'))throw new Error('Could not read news response');
- return [...doc.querySelectorAll('item')].map(item=>{
-  const title=item.querySelector('title')?.textContent?.trim()||'';
-  const link=item.querySelector('link')?.textContent?.trim()||'';
-  const date=item.querySelector('pubDate')?.textContent?.trim()||'';
-  const source=item.querySelector('source')?.textContent?.trim()||'Google News';
-  return {title,link,date,source,stockId:stock.id,stockLabel:stock.symbol||stock.name};
- }).filter(a=>a.title&&a.link);
-}
-async function refresh(){
- if(!stocks.length){setStatus('Add at least one share first.');return}
- $('refreshBtn').disabled=true;$('refreshBtn').textContent='Refreshing…';setStatus('Searching news for '+stocks.length+' tracked companies…');
- let fresh=[],failed=[];
- for(const stock of stocks){
-  try{const list=await fetchFeed(stock);fresh.push(...list)}
-  catch(e){failed.push(stock.symbol||stock.name)}
- }
- const seen=new Set();
- articles=fresh.filter(a=>{let k=a.link+'|'+a.stockId;if(seen.has(k))return false;seen.add(k);return true})
- .sort((a,b)=>new Date(b.date)-new Date(a.date));
- try{localStorage.setItem(CACHE,JSON.stringify(articles))}catch{}
- $('updatedAt').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
- renderNews();
- setStatus(failed.length?`Could not fetch: ${failed.join(', ')}. Try again later.`:`Updated. Found ${articles.length} matching articles.`);
- $('refreshBtn').disabled=false;$('refreshBtn').textContent='↻ Refresh news';
-}
-$('refreshBtn').addEventListener('click',refresh);
-$('addFocusBtn').addEventListener('click',()=>$('stockName').focus());
-$('exportBtn').addEventListener('click',()=>{
- const blob=new Blob([JSON.stringify(stocks,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='mystock-watchlist.json';a.click();URL.revokeObjectURL(url);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addStock(s){if(!s||!s.name)return;let key=norm(s.symbol||s.name);if(watch.some(x=>norm(x.symbol||x.name)===key))return;watch.push({name:s.name,symbol:s.symbol||"",exchange:s.exchange||$("exchange").value});save();$("stockSearch").value="";$("suggestions").classList.add("hidden");}
+$("stockSearch").addEventListener("input",()=>{
+ let q=norm($("stockSearch").value), box=$("suggestions");if(!q){box.classList.add("hidden");return}
+ let hits=STOCKS.filter(s=>norm(s[0]).includes(q)||norm(s[1]).includes(q)).slice(0,15);
+ box.innerHTML=hits.length?hits.map(s=>`<div class="suggestion" data-symbol="${esc(s[0])}" data-name="${esc(s[1])}"><b>${esc(s[1])}</b><small>${esc(s[0])} · ${esc($("exchange").value)}</small></div>`).join(""):'<div class="suggestion">No built-in match. Use “Add typed name/symbol”.</div>';box.classList.remove("hidden");
 });
-$('feedHint').addEventListener('click',()=>$('helpModal').classList.add('open'));
-$('closeHelp').addEventListener('click',()=>$('helpModal').classList.remove('open'));
-try{const cached=JSON.parse(localStorage.getItem(CACHE)||'[]');if(Array.isArray(cached))articles=cached.filter(a=>stocks.some(s=>s.id===a.stockId));}catch{}
-renderWatchlist();renderFilters();renderNews();
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;$('installBtn').hidden=false});
-$('installBtn').addEventListener('click',async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$('installBtn').hidden=true});
-</script>
-</body>
-</html>
+$("suggestions").addEventListener("click",e=>{let el=e.target.closest("[data-symbol]");if(el)addStock({symbol:el.dataset.symbol,name:el.dataset.name,exchange:$("exchange").value})});
+$("manualAdd").onclick=()=>{let v=$("stockSearch").value.trim();if(!v)return;let found=STOCKS.find(s=>norm(s[0])===norm(v)||norm(s[1])===norm(v));addStock(found?{symbol:found[0],name:found[1],exchange:$("exchange").value}:{name:v,symbol:/^[A-Z0-9&.-]+$/i.test(v)?v.toUpperCase():"",exchange:$("exchange").value})};
+$("watchlist").addEventListener("click",e=>{let b=e.target.closest("[data-remove]");if(b){watch.splice(+b.dataset.remove,1);save();renderNews()}});
+$("filters").addEventListener("click",e=>{let b=e.target.closest("[data-filter]");if(b){active=b.dataset.filter;renderWatch();renderNews()}});
+function renderNews(){let list=active==="All"?articles:articles.filter(a=>a.stock===active);$("news").innerHTML=list.map(a=>`<div class="article"><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a><p>${esc(a.stock)} · ${esc(a.source||"News")} · ${esc(a.date||"")}</p></div>`).join("");if(!list.length&&articles.length)$("news").innerHTML='<p class="muted">No articles for this filter.</p>'}
+async function getText(url){
+ const proxies=[u=>"https://api.allorigins.win/raw?url="+encodeURIComponent(u),u=>"https://corsproxy.io/?url="+encodeURIComponent(u),u=>"https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(u)];
+ let errors=[];
+ for(const p of proxies){try{let r=await fetch(p(url),{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);let t=await r.text();if(!t.includes("<item")&&!t.includes("<entry"))throw Error("No RSS items");return t}catch(e){errors.push(e.message)}}
+ throw Error(errors.join("; "));
+}
+function parseRSS(xml,stock){
+ let doc=new DOMParser().parseFromString(xml,"text/xml");
+ return [...doc.querySelectorAll("item,entry")].map(n=>({title:n.querySelector("title")?.textContent?.trim()||"",link:n.querySelector("link")?.textContent?.trim()||n.querySelector("link")?.getAttribute("href")||"",date:n.querySelector("pubDate,published,updated")?.textContent?.trim()||"",source:n.querySelector("source")?.textContent?.trim()||"Google News",stock})).filter(x=>x.title&&x.link);
+}
+$("refresh").onclick=async()=>{
+ if(!watch.length){$("status").textContent="Add at least one share first.";return}
+ $("refresh").disabled=true;$("status").textContent="Fetching news for "+watch.length+" share(s)…";articles=[];let failures=[];
+ for(const s of watch){
+  let q=encodeURIComponent('"'+(s.name||s.symbol)+'" stock India');
+  let url="https://news.google.com/rss/search?q="+q+"&hl=en-IN&gl=IN&ceid=IN:en";
+  try{let xml=await getText(url);let found=parseRSS(xml,s.symbol||s.name);articles.push(...found.slice(0,15))}
+  catch(e){failures.push((s.symbol||s.name)+": "+e.message)}
+ }
+ articles.sort((a,b)=>new Date(b.date)-new Date(a.date));renderNews();
+ $("status").textContent=articles.length?`Loaded ${articles.length} articles. ${failures.length? "Some searches failed: "+failures.join(" | "):""}`: "No articles loaded. News service/relay failed or returned no matching articles. "+failures.join(" | ");
+ $("refresh").disabled=false;
+};
+$("excelFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;let box=$("importPreview");box.textContent="Reading Excel file…";
+ try{
+  if(!window.XLSX)throw Error("Excel reader library did not load. Check your internet connection and reload.");
+  let data=await f.arrayBuffer(),wb=XLSX.read(data,{type:"array"}),rows=[];
+  for(const sheet of wb.SheetNames){let json=XLSX.utils.sheet_to_json(wb.Sheets[sheet],{defval:""});rows.push(...json)}
+  if(!rows.length)throw Error("No rows found in the workbook.");
+  let candidates=[];
+  for(const row of rows){
+   let entries=Object.entries(row), symbol="",name="",exchange="NSE";
+   for(const [k,v] of entries){let h=norm(k),val=String(v||"").trim();if(!val)continue;
+    if(/exchange|segment/.test(h)&&/bse/i.test(val))exchange="BSE";
+    if(/symbol|ticker|tradingsymbol|scripcode/.test(h)&&val.length<40)symbol=val.replace(/^(NSE|BSE):/i,"").trim();
+    if(/company|stockname|securityname|instrumentname|scripname|name/.test(h)&&val.length>2)name=val;
+   }
+   if(!symbol&&!name){for(const v of Object.values(row)){let val=String(v||"").trim();if(/^(NSE|BSE):[A-Z0-9&.-]+$/i.test(val)){exchange=val.split(":")[0].toUpperCase();symbol=val.split(":")[1];break}}}
+   if(symbol||name){
+    let known=STOCKS.find(x=>norm(x[0])===norm(symbol)||norm(x[1])===norm(name));
+    candidates.push({symbol:symbol||(known?.[0]||""),name:name||(known?.[1]||symbol),exchange});
+   }
+  }
+  let seen=new Set();pending=candidates.filter(x=>{let k=norm(x.symbol||x.name);if(!k||seen.has(k)||watch.some(w=>norm(w.symbol||w.name)===k))return false;seen.add(k);return true});
+  if(!pending.length)throw Error("No recognizable stock name/symbol columns found. Try an Excel export with columns such as Symbol, Trading Symbol, Company Name or Stock Name.");
+  box.innerHTML=`<p><b>${pending.length} possible shares found</b> <span class="muted">· Check the list before importing</span></p>`+pending.map((s,i)=>`<label><input type="checkbox" data-import="${i}" checked style="width:auto;flex:none"> ${esc(s.name)} <small>${esc(s.symbol)} · ${esc(s.exchange)}</small></label>`).join("")+`<div class="row" style="margin-top:12px"><button id="importSelected">Import selected</button></div>`;
+  $("importSelected").onclick=()=>{let ids=[...box.querySelectorAll("[data-import]:checked")].map(x=>+x.dataset.import);ids.forEach(i=>addStock(pending[i]));pending=[];box.innerHTML="<p>Selected shares imported into your watchlist.</p>";};
+ }catch(err){box.textContent="Import error: "+err.message}
+ e.target.value="";
+});
+renderWatch();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
